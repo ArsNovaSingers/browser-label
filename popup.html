@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Browser Label</title>
+<style>
+  :root { color-scheme: light dark; --fg:#111827; --muted:#6b7280; --bg:#ffffff; --line:#d1d5db; --accent:#4f46e5; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f3f4f6; --muted:#9ca3af; --bg:#1f2937; --line:#4b5563; } }
+  body { margin:0; padding:14px 16px 16px; width:300px; font:14px/1.4 system-ui, sans-serif; color:var(--fg); background:var(--bg); }
+  h1 { font-size:15px; margin:0 0 10px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input[type=text] { box-sizing:border-box; width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; color:var(--fg); background:transparent; }
+  .row { display:flex; gap:10px; align-items:flex-end; }
+  .row > div:first-child { flex:1; }
+  input[type=color] { width:44px; height:34px; padding:2px; border:1px solid var(--line); border-radius:6px; background:transparent; }
+  button { margin-top:14px; width:100%; padding:8px; border:0; border-radius:6px; background:var(--accent); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+  .status { min-height:18px; margin-top:8px; font-size:12px; color:var(--muted); }
+  .hint { margin-top:10px; font-size:11.5px; color:var(--muted); }
+  code { font-size:11px; }
+</style>
+</head>
+<body>
+  <h1>Name this browser</h1>
+  <label for="label">Label (machine, profile)</label>
+  <input id="label" type="text" maxlength="80" placeholder="Work laptop, Choir Board" autofocus>
+  <div class="row">
+    <div>
+      <label for="badge">Badge (optional, up to 4 letters)</label>
+      <input id="badge" type="text" maxlength="4" placeholder="auto">
+    </div>
+    <div>
+      <label for="color">Colour</label>
+      <input id="color" type="color" value="#4f46e5">
+    </div>
+  </div>
+  <button id="save">Save</button>
+  <div class="status" id="status"></div>
+  <div class="hint">Saved on this computer only (not synced). Every web page in this profile carries the label as <code>data-browser-label</code> for agents to read.</div>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
