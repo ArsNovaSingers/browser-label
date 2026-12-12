@@ -20,7 +20,7 @@ What you get:
 - **Readable by agents.** Every `http` and `https` page carries the label on its root element (`data-browser-label`) and as `<meta name="browser-label">`.
 - **Readable by you.** The toolbar icon shows a badge (for example `CB`) and its tooltip shows the full label.
 - **No network use.** No network calls, no analytics. The label lives in `chrome.storage.local`, which Chrome does not sync, so a second computer signed in to the same Google account does not inherit the label.
-- **Small enough to read in five minutes.** About 120 lines of plain JavaScript, one permission (`storage`).
+- **Small enough to read in five minutes.** About 120 lines of plain JavaScript. It writes the label into pages and reads nothing from them. See `SECURITY.md`.
 
 ## Why
 
@@ -75,7 +75,11 @@ Tip: put one line in your agent's instructions, such as "Before acting in a brow
 
 Because the label is written into every `http(s)` page you open in that profile, **any website you visit can read it**, and so can any script running on that page, including third-party scripts such as ads or analytics. The extension itself never sends the label anywhere, but a page could read it and send it on. Use a plain nickname (computer plus profile name) and do not put an email address, real name or anything sensitive in the label.
 
-Chrome's install screen will say the extension can "read and change your data on all websites". That is because it runs on every `http(s)` page to add the label. The code only adds the attributes and meta tag described above; read `content.js` to check. The only API permission requested is `storage`.
+**Yes, it runs on every site.** Chrome's install screen says the extension can "Read and change all your data on all websites". That is because the label has to be on every page an agent might open, so the script runs on every `http(s)` page. What it actually does there is small: it writes two attributes and one meta tag, and reads nothing else from the page. It makes no network requests, loads no remote code and its only Chrome permission is `storage`, which holds the label itself. `content.js` is about 50 lines if you want to check.
+
+A page can also fake a label, for example on a computer where the extension isn't installed. Treat the label as a helpful hint for your own agents, not as proof of identity or a security check.
+
+The full details, and how to report a problem, are in `SECURITY.md`.
 
 ## Fork it, star it, send a pull request
 
