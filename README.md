@@ -6,6 +6,16 @@ When you run several Chrome profiles on one computer (work, personal, a client, 
 
 Browser Label is a tiny Chrome extension that gives each profile a name, like **"Work laptop, Choir Board"**. Every web page that profile opens carries the name in a place any agent or script can read before it does anything. You see it too, as a badge on the toolbar icon.
 
+**It's just the label.** Some all-in-one agent browser tools, such as Browser Hands and AgentsRoom, already let you name profiles, but only inside their own tool. Browser Label doesn't control the browser at all. It works alongside Claude in Chrome or whatever browser tool you already use, on as many computers as you like.
+
+What people use it for:
+
+- **Keeping accounts apart.** Work, personal, a client and a nonprofit each in their own profile, and the agent knows which is which.
+- **Several computers at once.** A desktop and a laptop both connected to one agent, each labelled with the machine name.
+- **A check before acting.** The agent confirms it's in the right account before it sends an email, posts or changes a setting.
+
+What you get:
+
 - **One field to fill in.** Type a label in the popup. Optionally add a short badge (up to 4 characters) and a badge colour.
 - **Readable by agents.** Every `http` and `https` page carries the label on its root element (`data-browser-label`) and as `<meta name="browser-label">`.
 - **Readable by you.** The toolbar icon shows a badge (for example `CB`) and its tooltip shows the full label.
