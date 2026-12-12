@@ -1,18 +1,29 @@
 # Browser Label
 
-A tiny Chrome extension that gives each Chrome profile a name, like **"Work laptop, Choir Board"**, that an AI agent (or any script) can read before it does anything in that browser. It solves the "Browser 1 / Browser 2 / Browser 3" guessing game when one computer runs several Chrome profiles, or several computers are connected at once.
+**AI agents that drive Chrome can't tell which profile they're in. Browser Label fixes that.**
 
-- **One field:** type a label in the popup. Optionally add a short badge (up to 4 characters) and a badge colour.
-- **Readable by agents:** every web page (`http` and `https`) the profile opens carries the label on its root element (`data-browser-label`) and as `<meta name="browser-label">`.
-- **Readable by you:** the toolbar icon shows a badge (for example `CB`) and its tooltip shows the full label.
-- **No network use:** the extension makes no network calls and has no analytics. The label is kept in `chrome.storage.local`, which Chrome does not sync, so a second computer signed in to the same Google account does not inherit the label.
+When you run several Chrome profiles on one computer (work, personal, a client, a nonprofit), or connect more than one computer to an agent, every browser looks the same to the agent: "Browser 1", "Browser 2", "Browser 3". It has to guess which account it's signed in to, and a wrong guess means an email sent from the wrong address or a change made in the wrong account.
+
+Browser Label is a tiny Chrome extension that gives each profile a name, like **"Work laptop, Choir Board"**. Every web page that profile opens carries the name in a place any agent or script can read before it does anything. You see it too, as a badge on the toolbar icon.
+
+- **One field to fill in.** Type a label in the popup. Optionally add a short badge (up to 4 characters) and a badge colour.
+- **Readable by agents.** Every `http` and `https` page carries the label on its root element (`data-browser-label`) and as `<meta name="browser-label">`.
+- **Readable by you.** The toolbar icon shows a badge (for example `CB`) and its tooltip shows the full label.
+- **No network use.** No network calls, no analytics. The label lives in `chrome.storage.local`, which Chrome does not sync, so a second computer signed in to the same Google account does not inherit the label.
+- **Small enough to read in five minutes.** About 120 lines of plain JavaScript, one permission (`storage`).
+
+## Why
+
+I run my own business, do marketing for a nonprofit, and keep each one in its own Chrome profile so their accounts stay apart. Once I started letting AI agents work in those browsers, the first question every agent had was "which one is this?", and the only honest answer was to guess or ask me. Now each profile simply says who it is.
 
 ## Install (once per Chrome profile)
 
-1. Download or clone this repository and put the `browser-label` folder somewhere permanent on your computer. Chrome loads the extension from that folder, so do not move or delete it afterwards.
+Browser Label is not in the Chrome Web Store. You load it straight from this repository.
+
+1. Download this repository (green **Code** button, then **Download ZIP**, and unzip it) or clone it. Put the folder somewhere permanent. Chrome loads the extension from that folder, so do not move or delete it afterwards. If you downloaded the ZIP, the folder may be called `browser-label-main`; that's fine.
 2. In the Chrome profile you want to name, open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the `browser-label` folder (the one that contains `manifest.json`).
+4. Click **Load unpacked** and select the folder that contains `manifest.json`.
 5. Click the puzzle-piece icon in the toolbar, pin **Browser Label**, click it, type a label such as `Work laptop, Choir Board`, and press **Save**.
 6. Repeat in each profile, with its own label.
 
@@ -48,11 +59,23 @@ Recipe for an agent that can run JavaScript in a page (for example Claude in Chr
 
 The label is not visible page text, so tools that only read visible text will not see it. Use a tool that can run JavaScript or read the DOM attributes.
 
+Tip: put one line in your agent's instructions, such as "Before acting in a browser, read its Browser Label and confirm it is the profile you meant."
+
 ## Privacy
 
 Because the label is written into every `http(s)` page you open in that profile, **any website you visit can read it**, and so can any script running on that page, including third-party scripts such as ads or analytics. The extension itself never sends the label anywhere, but a page could read it and send it on. Use a plain nickname (computer plus profile name) and do not put an email address, real name or anything sensitive in the label.
 
 Chrome's install screen will say the extension can "read and change your data on all websites". That is because it runs on every `http(s)` page to add the label. The code only adds the attributes and meta tag described above; read `content.js` to check. The only API permission requested is `storage`.
+
+## Fork it, star it, send a pull request
+
+This is meant to be copied. If it saves you a guess, please **star** the repo so others can find it.
+
+- **Fork it** and make it yours: rename it, change the badge, add a profile colour to the page border, port it to Firefox or Edge.
+- **Pull requests are welcome.** Keep them small and focused. See `CONTRIBUTING.md` for how to test a change.
+- **Found a bug or have an idea?** Open an issue.
+
+Ideas I'd love help with: a Firefox build, an optional coloured page border so humans can tell profiles apart at a glance, and a Chrome Web Store listing.
 
 ## Files
 
@@ -66,10 +89,6 @@ Chrome's install screen will say the extension can "read and change your data on
 | `icons/` | Toolbar and store icons. |
 | `test/test.js` | Logic tests against a simulated page (needs Node and `npm install jsdom`). Not loaded by Chrome. |
 
-## Contributing
-
-Issues and pull requests are welcome. See `CONTRIBUTING.md`.
-
 ## License
 
-MIT. See `LICENSE`. Version 1.0.0.
+MIT, so you can use, change and share it freely. See `LICENSE`. Version 1.0.0.
