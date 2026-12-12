@@ -2,6 +2,8 @@
 
 **AI agents that drive Chrome can't tell which profile they're in. Browser Label fixes that.**
 
+![Typing a label, the badge appearing, and an agent reading it](docs/demo.gif)
+
 When you run several Chrome profiles on one computer (work, personal, a client, a nonprofit), or connect more than one computer to an agent, every browser looks the same to the agent: "Browser 1", "Browser 2", "Browser 3". It has to guess which account it's signed in to, and a wrong guess means an email sent from the wrong address or a change made in the wrong account.
 
 Browser Label is a tiny Chrome extension that gives each profile a name, like **"Work laptop, Choir Board"**. Every page that profile opens on a site you have chosen carries the name in a place any agent or script can read before it does anything. You see it too, as a badge on the toolbar icon.
