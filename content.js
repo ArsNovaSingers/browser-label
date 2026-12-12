@@ -1,7 +1,8 @@
-// Stamps this profile's label onto every web page so an agent can read it:
+// Stamps this profile's label onto the pages of the sites the user has chosen
+// (registered by background.js; there is no static content script) so an agent can read it:
 //   document.documentElement.dataset.browserLabel   -> "Work laptop, Choir Board"
 //   <meta name="browser-label" content="Work laptop, Choir Board">
-//   data-browser-label-ext="1.0.0" is always present, so "installed but no
+//   data-browser-label-ext="<extension version>" is always present, so "installed but no
 //   label set" can be told apart from "extension not installed".
 // No network calls; nothing leaves the browser.
 (() => {

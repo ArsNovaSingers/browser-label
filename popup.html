@@ -17,6 +17,12 @@
   .status { min-height:18px; margin-top:8px; font-size:12px; color:var(--muted); }
   .hint { margin-top:10px; font-size:11.5px; color:var(--muted); }
   code { font-size:11px; }
+  h2 { font-size:13px; margin:16px 0 6px; padding-top:12px; border-top:1px solid var(--line); }
+  button:disabled { opacity:.55; cursor:default; }
+  ul { list-style:none; margin:6px 0 0; padding:0; }
+  li { display:flex; justify-content:space-between; align-items:center; padding:4px 0; font-size:13px; }
+  button.link { margin:0; width:auto; padding:2px 6px; background:transparent; color:var(--accent); font-weight:500; text-decoration:underline; }
+  .switch { display:flex; align-items:center; gap:8px; margin:12px 0 0; font-size:13px; color:var(--fg); }
 </style>
 </head>
 <body>
@@ -35,7 +41,14 @@
   </div>
   <button id="save">Save</button>
   <div class="status" id="status"></div>
-  <div class="hint">Saved on this computer only (not synced). Every web page in this profile carries the label as <code>data-browser-label</code> for agents to read.</div>
+  <div class="hint">Saved on this computer only (not synced). On the sites you pick below, every page carries the label as <code>data-browser-label</code> for agents to read.</div>
+
+  <h2>Sites that show the label</h2>
+  <button id="addSite" type="button" style="margin-top:0" disabled>Show the label on this site</button>
+  <div class="status" id="siteNote"></div>
+  <ul id="siteList"></ul>
+  <label class="switch" for="allSites"><input type="checkbox" id="allSites"> All sites (Chrome will warn it can read all your data on all websites)</label>
+  <div class="hint">Turning All sites off also clears the sites you added, so add them again if you still want them.</div>
   <script src="shared.js"></script>
   <script src="popup.js"></script>
 </body>
