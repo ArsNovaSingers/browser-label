@@ -31,4 +31,4 @@ Browser Label is small on purpose, so you can check everything it does yourself.
 
 ## Reporting a security problem
 
-For anything sensitive, please use GitHub's private reporting: open the **Security** tab of this repository and click **Report a vulnerability**. For anything else, open an ordinary issue. Please don't include real labels, email addresses or other personal data in a report.
+For anything sensitive, open the **Security** tab of this repository and use **Report a vulnerability** if it is there. If it isn't, open an issue that asks for a private way to get in touch, without the details. For anything else, an ordinary issue is fine. Please don't include real labels, email addresses or other personal data in a report.
